@@ -42,5 +42,5 @@ Business settings (booking link, form endpoint, budget bands) live in `site/src/
 2. Settings › Pages › Source: **GitHub Actions**. Custom domain: `www.linkclickdigital.com`, then Enforce HTTPS.
 3. Settings › Secrets and variables › Actions › Variables: add `DEPLOY_PAGES` = `true`.
 4. DNS at the registrar: apex A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
-   `185.199.111.153`; AAAA `2606:50c0:8000::153` to `2606:50c0:8003::153`; `www` CNAME → `haidarj.github.io`.
+   `185.199.111.153`; AAAA `2606:50c0:8000::153` to `2606:50c0:8003::153`; `www` CNAME → `linkclickdigital.github.io`.
    Leave the Google Workspace MX, SPF, DKIM and DMARC records as they are.
