@@ -60,6 +60,12 @@ const schema = graph(webPage(path, 'ContactPage', title, description), breadcrum
         <label for="f-message">What would you like help with?</label>
         <textarea id="f-message" name="message" rows="5" required></textarea>
       </div>
+      <!-- Spam check in the browser: the script below picks the sum and refuses to send until the answer is
+           right. No name attribute, so the answer is never sent to the Apps Script. -->
+      <div class="field field-sum">
+        <label for="f-sum">Quick check: what is <span class="sum-q">3 + 2</span>?</label>
+        <input id="f-sum" type="text" inputmode="numeric" autocomplete="off" required>
+      </div>
       <div class="field hp" aria-hidden="true">
         <label for="f-fax">Leave this empty</label>
         <input id="f-fax" name="fax" type="text" tabindex="-1" autocomplete="off">
@@ -104,9 +110,29 @@ const schema = graph(webPage(path, 'ContactPage', title, description), breadcrum
       label.textContent = on ? 'Sending…' : 'Send enquiry';
     };
 
+    // Spam check: a sum of two random numbers from 1 to 9. A wrong answer makes the field invalid, so the
+    // checkValidity() call in the submit handler stops the form and shows the message.
+    const sumField = form.querySelector<HTMLInputElement>('#f-sum')!;
+    const sumText = form.querySelector<HTMLElement>('.sum-q')!;
+    let sumAnswer = 0;
+    const checkSum = () => {
+      const value = sumField.value.trim();
+      sumField.setCustomValidity(value && Number(value) !== sumAnswer ? "That's not the right answer. Please try again." : '');
+    };
+    const newSum = () => {
+      const a = 1 + Math.floor(Math.random() * 9);
+      const b = 1 + Math.floor(Math.random() * 9);
+      sumAnswer = a + b;
+      sumText.textContent = `${a} + ${b}`;
+      sumField.value = '';
+      checkSum();
+    };
+    newSum();
+    sumField.addEventListener('input', checkSum);
+
     // Coming back to this page from the thank-you page (back button) must show a usable form.
     window.addEventListener('pageshow', (e) => {
-      if (e.persisted) { sending(false); status.textContent = ''; }
+      if (e.persisted) { sending(false); status.textContent = ''; newSum(); }
     });
 
     form.addEventListener('submit', async (e) => {
