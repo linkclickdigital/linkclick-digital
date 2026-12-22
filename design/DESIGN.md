@@ -160,8 +160,7 @@ rings, discs or blobs; art never sits under body text.
 
 ### v6 additions (2026-12-22): a pass with the scroll-craft skill, same design
 The owner turned down a split-screen redesign and asked for the existing page, improved. Three additions:
-- **Hero, the answer:** the empty right half of the desktop hero holds a sample conversation (labelled
-  "Sample conversation") on three planes: a website frame (far), a phone where an enquiry sent at 23:14
+- **Hero, the answer:** the empty right half of the desktop hero holds a sample conversation (no visible label, owner 2026-12-22) on three planes: a website frame (far), a phone where an enquiry sent at 23:14
   is answered and booked (middle) and a "New booking" notice (near). As the hero leaves, the planes rise
   at different rates (CSS scroll timeline). On phones it sits below the buttons, still. No people. It is
   not the removed "path" illustration: one scene, the enquiry answered.
