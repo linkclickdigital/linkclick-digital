@@ -746,6 +746,84 @@ p { text-wrap: pretty; }
     .display:hover .rw, .display:hover .kl::after, .display:hover .ptr svg, .display:hover .l2 > .stop { animation-play-state: paused; }
   }
 }
+
+/* ---------- v6 (2026-12-22): scroll-craft pass on the existing design ----------
+   1. Hero: the answer. A sample enquiry, answered and booked, drawn on three planes (the site far,
+      the phone in the middle, the booking notice near) that move at different rates as the hero leaves.
+   2. Services: cut the link. Each service is a link in one chain; cutting one snaps its line and
+      dims everything after it. Art alternates sides on desktop so the four rows don't repeat.
+   3. Closing: on desktop the margin thread falls over and becomes the underline of "your path breaks." */
+.hero-scene { position: relative; height: 19rem; margin-top: var(--space-xs); }
+.hs-frame { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(#000 68%, transparent); mask-image: linear-gradient(#000 68%, transparent); }
+.hs-cap { position: absolute; left: 0; top: 0; font-size: var(--step--1); font-weight: 600; color: var(--ink-muted); }
+.hs-site { position: absolute; left: 0; top: 2.4rem; width: 70%; height: 13rem; border-radius: var(--radius-m); background: var(--mist); padding: 1.5rem 1.4rem; display: grid; align-content: start; gap: 0.6rem; }
+.hs-site span { display: block; height: 0.7rem; border-radius: 999px; background: var(--mist-2); }
+.hs-l1 { width: 62%; } .hs-l2 { width: 44%; }
+.hs-site .hs-btn { width: 5.5rem; height: 1.6rem; margin-top: 0.5rem; background: var(--accent); }
+.hs-phone { position: absolute; left: 34%; top: 4rem; width: min(16.5rem, 64%); height: 30rem; padding: 0.8rem; border-radius: 2.1rem; background: var(--surface); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line); }
+.hs-bar { display: flex; align-items: center; gap: 0.55rem; padding: 0.3rem 0.4rem 0.75rem; border-bottom: 1px solid var(--sunken); }
+.hs-av { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--mist); color: var(--accent); font-size: 0.66rem; font-weight: 700; }
+.hs-who { display: grid; font-size: 0.8rem; font-weight: 650; line-height: 1.2; }
+.hs-who small { font-size: 0.68rem; font-weight: 500; color: var(--ink-muted); }
+.hs-msgs { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.8rem 0.2rem; }
+.hs-msg { max-width: 84%; padding: 0.5rem 0.7rem; border-radius: 0.95rem; font-size: 0.8rem; line-height: 1.35; }
+.hs-msg small { display: block; margin-top: 0.15rem; font-size: 0.62rem; opacity: 0.72; }
+.hs-in { align-self: flex-start; background: var(--sunken); border-bottom-left-radius: 0.3rem; }
+.hs-out { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 0.3rem; }
+.hs-chip { align-self: center; margin-top: 0.25rem; padding: 0.35rem 0.7rem; border-radius: 999px; background: var(--mist); color: var(--accent); font-size: 0.7rem; font-weight: 650; }
+.hs-toast { position: absolute; right: 0; top: 1.3rem; width: min(13rem, 56%); display: grid; gap: 0.1rem; padding: 0.7rem 0.85rem; border-radius: 0.9rem; background: var(--surface); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line); font-size: 0.74rem; line-height: 1.3; color: var(--ink-muted); }
+.hs-toast b { color: var(--ink); font-size: 0.8rem; }
+.hs-toast b::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.4rem; border-radius: 50%; background: var(--accent); vertical-align: 0.06em; }
+@media (min-width: 64rem) {
+  .hero-scene { grid-column: 9 / -1; grid-row: 2 / span 2; height: auto; margin: 0; align-self: stretch; }
+  .hs-frame { bottom: calc(-1 * var(--section-tight)); }
+  .hs-cap { top: 0.2rem; }
+  .hs-site { top: 2.6rem; width: 66%; }
+  .hs-phone { left: 30%; top: 4.2rem; }
+  .hs-toast { top: 1.9rem; }
+}
+
+.cut-hint { margin: var(--space-l) 0 var(--space-m); font-size: var(--step--1); font-weight: 600; color: var(--accent); }
+.pillar { transition: opacity var(--dur-slow) var(--ease-out), filter var(--dur-slow) var(--ease-out); }
+.pillar .cut { position: absolute; right: 0; top: 0; translate: 0 -50%; z-index: 1; min-height: 2rem; padding: 0 0.9rem; border: 1.5px solid var(--accent); border-radius: var(--radius-pill); background: var(--paper); color: var(--accent); font: inherit; font-size: var(--step--1); font-weight: 600; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.pillar .cut::after { content: ""; position: absolute; inset: -0.4rem -0.25rem; }
+@media (hover: hover) and (pointer: fine) { .pillar .cut:hover { background: var(--accent); color: var(--accent-ink); } }
+.pillar::after { content: ""; position: absolute; left: 51%; top: -1px; width: 12%; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: translateY(0.55rem) rotate(9deg); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+.pillar.is-cut::before { animation: none; transform: scaleX(0.5); background: var(--accent); }
+.pillar.is-cut::after { opacity: 1; }
+.pillar.is-cut .cut { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+.pillar.is-dark { opacity: 0.3; filter: grayscale(1); }
+.pillar.is-dark::before { background: var(--line-strong); }
+.pillar-loss { padding: 0.85rem 1rem; border-left: 2px solid var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; max-width: 48ch; }
+.pillar-loss[hidden] { display: none; }
+@media (min-width: 64rem) {
+  .pillar:nth-child(even) .pillar-art { grid-column: 8 / -1; }
+  .pillar:nth-child(even) :is(.pillar-head, .pillar-copy, .pillar-aside) { grid-column: 1 / 7; }
+}
+
+.readback { color: var(--on-dark); font-weight: 600; }
+.readback[hidden] { display: none; }
+@media (max-width: 63.99rem) { .readback { margin-top: var(--space-s); } }
+.faller { position: fixed; left: 0; top: 0; width: 1px; height: 1px; z-index: 10; transform-origin: 0 0; pointer-events: none; opacity: 0; background: var(--accent); will-change: transform; }
+.has-faller .closing-title .ul { animation: none; background-size: 0% 0.06em; }
+.has-faller .closing.is-landed .closing-title .ul { background-size: 100% 0.06em; }
+.has-faller .snap { animation: none; opacity: 0; }
+.has-faller .closing.is-landed .snap { opacity: 1; }
+
+@keyframes hs-far { to { transform: translateY(-1.25rem); } }
+@keyframes hs-mid { to { transform: translateY(-5rem); } }
+@keyframes hs-near { to { transform: translateY(-9rem); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scene { animation: appear 700ms var(--ease-out) 520ms both; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { view-timeline-name: --hero; }
+    .hs-site, .hs-phone, .hs-toast { animation: linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .hs-site { animation-name: hs-far; } .hs-phone { animation-name: hs-mid; } .hs-toast { animation-name: hs-near; }
+  }
+}
+
 </style>
 </head>
 <body>
@@ -801,6 +879,22 @@ p { text-wrap: pretty; }
             <a class="btn btn-outline" href="https://wa.me/447908470600?text=Hi%20Linkclick%20Digital%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75a9.25 9.25 0 0 0-7.95 13.97L2.75 21.25l4.64-1.24A9.25 9.25 0 1 0 12 2.75z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8.6 7.4c.32-.32.84-.28 1.08.1l.95 1.6c.17.3.13.67-.1.92l-.6.62c.62 1.32 1.62 2.33 2.95 2.95l.62-.6c.25-.23.62-.27.92-.1l1.6.95c.38.24.42.76.1 1.08-.85.88-2.1 1.16-3.2.66a9.9 9.9 0 0 1-4.98-4.98c-.5-1.1-.22-2.35.66-3.2z" fill="currentColor"></path></svg><span>Chat on WhatsApp</span></a>
           </div>
         </div>
+        <div class="hero-scene" role="img" aria-label="Sample conversation: an enquiry sent at 23:14 is answered straight away and booked for Thursday at 10:00">
+          <div class="hs-frame">
+            <p class="hs-cap">Sample conversation</p>
+            <div class="hs-site"><span class="hs-l1"></span><span class="hs-l2"></span><span class="hs-btn"></span></div>
+            <div class="hs-phone">
+              <div class="hs-bar"><span class="hs-av">AI</span><span class="hs-who">Your assistant<small>WhatsApp</small></span></div>
+              <div class="hs-msgs">
+                <p class="hs-msg hs-in">Hi, do you have anything free this week?<small>23:14</small></p>
+                <p class="hs-msg hs-out">Yes. Thursday at 10:00 or Friday at 14:30?<small>23:14</small></p>
+                <p class="hs-msg hs-in">Thursday, please.<small>23:15</small></p>
+                <p class="hs-chip">Booked: Thursday 10:00. Reminder set.</p>
+              </div>
+            </div>
+            <div class="hs-toast"><b>New booking</b><span>Thursday 10:00, from WhatsApp</span></div>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -822,8 +916,10 @@ p { text-wrap: pretty; }
         <h2 class="section-title" id="system-title"><span class="block">Core services.</span> <span class="block">One growth system.</span></h2>
         <p class="section-intro">Linkclick Digital combines UGC and creator content, digital marketing, web design and AI automation for businesses worldwide in many industries, from healthcare to banking. Each service feeds the next, so you get one plan, one team and one report.</p>
       </header>
+      <p class="cut-hint">Cut any link in the chain to see what stops working.</p>
       <ol class="pillars">
         <li class="pillar" id="ugc">
+          <button class="cut" type="button" aria-pressed="false" data-name="UGC and creator content" aria-label="Cut the UGC and creator content link">Cut</button>
           <div class="pillar-head">
             <p class="pillar-num">01</p>
             <div class="pillar-name"><h3>UGC &amp; creator content</h3><p class="pillar-job">Earns trust</p></div>
@@ -831,6 +927,7 @@ p { text-wrap: pretty; }
           <div class="pillar-art pillar-art--ink" aria-hidden="true"><svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" focusable="false"><g class="fan fan-l"><rect class="f-tone2" x="205" y="77" width="150" height="266" rx="18"/></g><g class="fan fan-r"><rect class="f-tone2" x="205" y="77" width="150" height="266" rx="18"/></g><rect class="f-blue" x="205" y="77" width="150" height="266" rx="18"/><path class="f-paper" d="M266 186l34 24-34 24z"/><rect class="f-track" x="223" y="313" width="114" height="6" rx="3"/><rect class="f-paper prog" x="223" y="313" width="114" height="6" rx="3"/></svg></div>
           <p class="pillar-copy">Short-form video made with real customers, vetted creators and your founders, filmed for Reels, TikTok and Shorts and cut into ad variations. AI helps us edit, caption and test faster; real people stay on camera. Scripts are checked against the advertising rules for your industry and market before anything goes live.</p>
           <div class="pillar-aside">
+            <p class="pillar-loss" hidden>Cut the content and the ads have nothing people trust. Fewer people stop scrolling, so fewer ever reach your website.</p>
             <ul class="pillar-services">
               <li>Customer and creator UGC</li>
               <li>Founder-led video</li>
@@ -841,6 +938,7 @@ p { text-wrap: pretty; }
           </div>
         </li>
         <li class="pillar" id="digital-marketing">
+          <button class="cut" type="button" aria-pressed="false" data-name="digital marketing" aria-label="Cut the digital marketing link">Cut</button>
           <div class="pillar-head">
             <p class="pillar-num">02</p>
             <div class="pillar-name"><h3>Digital marketing</h3><p class="pillar-job">Gets seen</p></div>
@@ -848,6 +946,7 @@ p { text-wrap: pretty; }
           <div class="pillar-art" aria-hidden="true"><svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" focusable="false"><text class="rank-n" x="122" y="114">1</text><text class="rank-n" x="122" y="184">2</text><text class="rank-n" x="122" y="254">3</text><text class="rank-n" x="122" y="324">4</text><g class="rank rank-b"><rect class="f-paper" x="160" y="147" width="280" height="56" rx="14"/><rect class="f-mist2" x="180" y="170" width="120" height="10" rx="5"/><rect class="f-paper" x="160" y="217" width="280" height="56" rx="14"/><rect class="f-mist2" x="180" y="240" width="150" height="10" rx="5"/><rect class="f-paper" x="160" y="287" width="280" height="56" rx="14"/><rect class="f-mist2" x="180" y="310" width="96" height="10" rx="5"/></g><g class="rank rank-a"><rect class="f-blue" x="160" y="77" width="280" height="56" rx="14"/><rect class="f-paper" x="180" y="100" width="136" height="10" rx="5"/></g></svg></div>
           <p class="pillar-copy">Paid social on Meta and TikTok, paid search, SEO and AI search visibility, and day-to-day social media management, run from one plan and one report. We optimise for booked calls and qualified enquiries, not likes.</p>
           <div class="pillar-aside">
+            <p class="pillar-loss" hidden>Cut the marketing and the content goes unseen. The website waits for visitors who never arrive, and the assistant has nobody to answer.</p>
             <ul class="pillar-services">
               <li>Paid social ads</li>
               <li>Paid search</li>
@@ -858,6 +957,7 @@ p { text-wrap: pretty; }
           </div>
         </li>
         <li class="pillar" id="web-design">
+          <button class="cut" type="button" aria-pressed="false" data-name="web design" aria-label="Cut the web design link">Cut</button>
           <div class="pillar-head">
             <p class="pillar-num">03</p>
             <div class="pillar-name"><h3>Web design</h3><p class="pillar-job">Converts</p></div>
@@ -865,6 +965,7 @@ p { text-wrap: pretty; }
           <div class="pillar-art pillar-art--blue" aria-hidden="true"><svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" focusable="false"><rect class="f-paper" x="90" y="68" width="300" height="208" rx="14"/><rect class="f-ink" x="114" y="100" width="130" height="14" rx="7"/><rect class="f-ink" x="114" y="124" width="90" height="14" rx="7"/><rect class="f-blue" x="114" y="158" width="70" height="24" rx="12"/><rect class="f-mist" x="262" y="96" width="104" height="152" rx="10"/><g class="phone-g"><rect class="f-paper phone" x="340" y="122" width="132" height="236" rx="22"/><rect class="f-mist" x="356" y="142" width="100" height="84" rx="10"/><rect class="f-ink" x="356" y="242" width="84" height="12" rx="6"/><rect class="f-ink" x="356" y="262" width="60" height="12" rx="6"/><rect class="f-blue" x="356" y="294" width="100" height="28" rx="14"/></g></svg></div>
           <p class="pillar-copy">Fast, mobile-first websites and landing pages built to turn visits into enquiries, and structured so Google and AI assistants can understand and recommend your business.</p>
           <div class="pillar-aside">
+            <p class="pillar-loss" hidden>Cut the website and the ads still get clicks, but they land on a page that doesn’t turn visits into enquiries.</p>
             <ul class="pillar-services">
               <li>Websites</li>
               <li>Landing pages</li>
@@ -875,6 +976,7 @@ p { text-wrap: pretty; }
           </div>
         </li>
         <li class="pillar" id="ai-automation">
+          <button class="cut" type="button" aria-pressed="false" data-name="AI automation" aria-label="Cut the AI automation link">Cut</button>
           <div class="pillar-head">
             <p class="pillar-num">04</p>
             <div class="pillar-name"><h3>AI automation</h3><p class="pillar-job">Answers</p></div>
@@ -882,6 +984,7 @@ p { text-wrap: pretty; }
           <div class="pillar-art" aria-hidden="true"><svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" focusable="false"><rect class="f-ink" x="111" y="78" width="90" height="12" rx="6"/><rect class="f-paper" x="111" y="120" width="48" height="48" rx="10"/><rect class="f-paper" x="169" y="120" width="48" height="48" rx="10"/><rect class="f-paper" x="227" y="120" width="48" height="48" rx="10"/><rect class="f-paper" x="285" y="120" width="48" height="48" rx="10"/><rect class="f-paper" x="343" y="120" width="48" height="48" rx="10"/><rect class="f-paper" x="401" y="120" width="48" height="48" rx="10"/><rect class="f-paper" x="111" y="178" width="48" height="48" rx="10"/><rect class="f-paper" x="169" y="178" width="48" height="48" rx="10"/><rect class="f-paper" x="227" y="178" width="48" height="48" rx="10"/><rect class="f-paper" x="285" y="178" width="48" height="48" rx="10"/><rect class="f-paper" x="343" y="178" width="48" height="48" rx="10"/><rect class="f-paper" x="401" y="178" width="48" height="48" rx="10"/><rect class="f-paper" x="111" y="236" width="48" height="48" rx="10"/><rect class="f-paper" x="169" y="236" width="48" height="48" rx="10"/><rect class="f-paper" x="227" y="236" width="48" height="48" rx="10"/><rect class="f-paper" x="285" y="236" width="48" height="48" rx="10"/><rect class="f-paper" x="343" y="236" width="48" height="48" rx="10"/><rect class="f-paper" x="401" y="236" width="48" height="48" rx="10"/><rect class="f-paper" x="111" y="294" width="48" height="48" rx="10"/><rect class="f-paper" x="169" y="294" width="48" height="48" rx="10"/><rect class="f-paper" x="227" y="294" width="48" height="48" rx="10"/><rect class="f-paper" x="285" y="294" width="48" height="48" rx="10"/><rect class="f-paper" x="343" y="294" width="48" height="48" rx="10"/><rect class="f-paper" x="401" y="294" width="48" height="48" rx="10"/><g class="slot sl-1"><rect class="f-blue" x="169" y="120" width="48" height="48" rx="10"/></g><g class="slot sl-2"><rect class="f-blue" x="343" y="178" width="48" height="48" rx="10"/><path class="slot-tick" d="M357 203l7 7 13-15"/></g><g class="slot sl-3"><rect class="f-blue" x="227" y="236" width="48" height="48" rx="10"/></g><g class="slot sl-4"><rect class="f-blue" x="401" y="236" width="48" height="48" rx="10"/></g><g class="slot sl-5"><rect class="f-blue" x="111" y="294" width="48" height="48" rx="10"/></g></svg></div>
           <p class="pillar-copy">AI assistants and workflows that reply to every enquiry from your website, Instagram or WhatsApp, qualify it, book it into your calendar and follow up, with a person in the loop for anything sensitive.</p>
           <div class="pillar-aside">
+            <p class="pillar-loss" hidden>Cut the automation and enquiries wait in an inbox. The one that arrived at 23:14 gets read in the morning.</p>
             <ul class="pillar-services">
               <li>AI enquiry and chat assistants</li>
               <li>Calendar booking flows</li>
@@ -892,6 +995,7 @@ p { text-wrap: pretty; }
           </div>
         </li>
       </ol>
+      <p class="sr-only" data-cut-status aria-live="polite"></p>
     </div>
   </section>
 
@@ -1012,6 +1116,7 @@ p { text-wrap: pretty; }
         <h2 class="closing-title" id="closing-title">Show us where <span class="ul">your path breaks.<span class="snap" aria-hidden="true"></span></span></h2>
         <div class="closing-side">
           <p>Book a 30-minute strategy call with the specialists who would do the work. We’ll look at your content, ads, website and enquiry handling, and tell you what we would fix first.</p>
+          <p class="readback" data-readback hidden></p>
           <div class="cta-row">
             <a class="btn btn-light" href="#contact">Book a strategy call</a>
             <a class="btn btn-outline" href="https://wa.me/447908470600?text=Hi%20Linkclick%20Digital%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75a9.25 9.25 0 0 0-7.95 13.97L2.75 21.25l4.64-1.24A9.25 9.25 0 1 0 12 2.75z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8.6 7.4c.32-.32.84-.28 1.08.1l.95 1.6c.17.3.13.67-.1.92l-.6.62c.62 1.32 1.62 2.33 2.95 2.95l.62-.6c.25-.23.62-.27.92-.1l1.6.95c.38.24.42.76.1 1.08-.85.88-2.1 1.16-3.2.66a9.9 9.9 0 0 1-4.98-4.98c-.5-1.1-.22-2.35.66-3.2z" fill="currentColor"></path></svg><span>Chat on WhatsApp</span></a>
@@ -1089,6 +1194,124 @@ p { text-wrap: pretty; }
     const update = () => sticky.classList.toggle("is-visible", heroGone && !closingIn);
     new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(heroCta);
     new IntersectionObserver(([e]) => { closingIn = e.isIntersecting; update(); }).observe(closing);
+  }
+
+  // ---- homepage v6 (the same code as site/src/scripts/home.ts)
+  // Homepage only. Keep in step with the copy in mockup/homepage.html.
+  // 1. Cut the link: the four services are one chain. Cutting one snaps its line and dims every
+  //    service after it; the closing reads the cut back.
+  // 2. The line lands (desktop, motion allowed): the margin thread falls over and becomes the
+  //    underline of "your path breaks." in the closing.
+
+  const pillars = [...document.querySelectorAll('.pillar')];
+  const status = document.querySelector('[data-cut-status]');
+  const readback = document.querySelector('[data-readback]');
+  let cutAt = -1;
+
+  function renderCut() {
+    pillars.forEach((p, i) => {
+      const on = i === cutAt;
+      const btn = p.querySelector('.cut');
+      const loss = p.querySelector('.pillar-loss');
+      const name = btn?.dataset.name || '';
+      p.classList.toggle('is-cut', on);
+      p.classList.toggle('is-dark', cutAt >= 0 && i > cutAt);
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(on));
+        btn.textContent = on ? 'Rejoin' : 'Cut';
+        btn.setAttribute('aria-label', `${on ? 'Rejoin' : 'Cut'} the ${name} link`);
+      }
+      if (loss) loss.hidden = !on;
+    });
+    const cut = pillars[cutAt];
+    const name = cut?.querySelector('.cut')?.dataset.name || '';
+    if (status) status.textContent = cut ? `${name.charAt(0).toUpperCase() + name.slice(1)} cut. ${cut.querySelector('.pillar-loss')?.textContent || ''}` : 'All four services joined.';
+    if (readback) {
+      readback.hidden = !cut;
+      readback.textContent = cut ? `You cut ${name} earlier. On the call we find where your own path breaks.` : '';
+    }
+  }
+  pillars.forEach((p, i) => {
+    p.querySelector('.cut')?.addEventListener('click', () => { cutAt = cutAt === i ? -1 : i; renderCut(); });
+  });
+
+  // ---------------------------------------------------------------- the line lands --
+  const thread = document.querySelector('.thread');
+  const closing = document.querySelector('.closing');
+  const ul = document.querySelector('.closing-title .ul');
+  const snap = ul?.querySelector('.snap');
+  const wide = matchMedia('(min-width: 64rem)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const timelines = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: view()');
+
+  if (thread && closing && ul && snap && timelines) {
+    const root = document.documentElement;
+    const faller = document.createElement('div');
+    faller.className = 'faller';
+    faller.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(faller);
+
+    const clamp = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const settle = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);  // a small overshoot
+    let near = false, raf = 0, last = '';
+
+    const enabled = () => wide.matches && !still.matches;
+    const sync = () => {
+      root.classList.toggle('has-faller', enabled());
+      if (!enabled()) { faller.style.opacity = '0'; thread.style.opacity = ''; closing.classList.remove('is-landed'); snap.style.transform = ''; }
+    };
+    sync();
+    wide.addEventListener('change', sync);
+    still.addEventListener('change', sync);
+
+    const frame = () => {
+      raf = 0;
+      if (!enabled()) return;
+      const vh = innerHeight;
+      const r = ul.getBoundingClientRect();
+      const tr = thread.getBoundingClientRect();
+      const fs = parseFloat(getComputedStyle(ul).fontSize) || 100;
+      const th = Math.max(fs * 0.06, 3);
+      const ulTop = r.top + (r.height - th) * 0.94;    // matches background-position 0 94%
+      // starts when the line of text clears the bottom edge; lands with it at 58% of the screen
+      const t = clamp((vh * 0.98 - r.top) / (vh * 0.4));
+      const e = ease(t);
+
+      if (t <= 0) {
+        faller.style.opacity = '0';
+        thread.style.opacity = '';
+        closing.classList.remove('is-landed');
+      } else if (t >= 1) {
+        faller.style.opacity = '0';
+        thread.style.opacity = '0';
+        closing.classList.add('is-landed');
+      } else {
+        thread.style.opacity = '0';
+        closing.classList.remove('is-landed');
+        // a pole that topples to the right, pivoting at its base
+        const bx = lerp(tr.left, r.left, e);
+        const by = lerp(tr.bottom, ulTop + th, e);
+        const ang = lerp(-90, 0, settle(e));
+        const len = lerp(tr.height, r.width, e);
+        const thick = lerp(2, th, e);
+        const key = `${bx.toFixed(1)}|${by.toFixed(1)}|${ang.toFixed(2)}|${len.toFixed(1)}`;
+        if (key !== last) {
+          last = key;
+          faller.style.opacity = '1';
+          faller.style.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0) rotate(${ang.toFixed(2)}deg) scale(${len.toFixed(1)},${(-thick).toFixed(2)})`;
+          faller.style.background = `color-mix(in oklch, var(--accent) ${Math.round(100 - e * 100)}%, var(--accent-on-dark))`;
+        }
+      }
+      // after it lands, the end of the line snaps off where the sentence says it breaks
+      const s2 = clamp((vh * 0.58 - r.top) / (vh * 0.14));
+      snap.style.transform = `translateY(${(0.09 * s2).toFixed(3)}em) rotate(${(16 * s2).toFixed(2)}deg)`;
+    };
+    const request = () => { if (near && !raf) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request, { passive: true });
+    new IntersectionObserver(([en]) => { near = en.isIntersecting; request(); }, { rootMargin: '25% 0px 25% 0px' }).observe(closing);
   }
 })();
 </script>

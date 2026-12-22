@@ -2,7 +2,7 @@
 
 > Source of truth for the relaunch's look and feel. Produced with the `premium-frontend` skill process
 > (subject → direction → default check → build → critique). Tokens live in `design/tokens.css`.
-> Last updated 2026-11-10 (art layer v5: one figure per section).
+> Last updated 2026-12-22 (v6: hero scene, cut the link, the line lands).
 
 ## 1. Subject
 - **What it is (plain words):** A London digital agency that builds one connected growth system for
@@ -157,6 +157,22 @@ rings, discs or blobs; art never sits under body text.
 - **Closing, the break:** the headline's underline snaps off after "breaks." as a short tilted piece.
 - **Removed in the "remove one accessory" pass:** a full-width "linkclick" wordmark under the footer
   (it repeated the logo just above it and is a common template move).
+
+### v6 additions (2026-12-22): a pass with the scroll-craft skill, same design
+The owner turned down a split-screen redesign and asked for the existing page, improved. Three additions:
+- **Hero, the answer:** the empty right half of the desktop hero holds a sample conversation (labelled
+  "Sample conversation") on three planes: a website frame (far), a phone where an enquiry sent at 23:14
+  is answered and booked (middle) and a "New booking" notice (near). As the hero leaves, the planes rise
+  at different rates (CSS scroll timeline). On phones it sits below the buttons, still. No people. It is
+  not the removed "path" illustration: one scene, the enquiry answered.
+- **Services, cut the link:** each service's top line is a link in one chain. A "Cut" button on the line
+  snaps it, dims every service after it and shows one sentence on what stops working; "Rejoin" undoes
+  it. The closing then reads the cut back. Art tiles alternate sides on desktop so the four rows do not
+  repeat.
+- **Closing, the line lands:** on desktop with motion allowed, the margin thread falls over as the closing
+  arrives and becomes the underline of "your path breaks.", then the end snaps off as before. Small page
+  script (`site/src/scripts/home.ts`), since it has to meet a moving target. Reduced motion and phones keep
+  the CSS underline draw.
 
 ### The link line (2026-11-09)
 - **What:** the hyperlink-blue line used as one system. On desktop, a thread in the left margin fills
