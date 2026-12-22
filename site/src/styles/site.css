@@ -504,15 +504,10 @@ p { text-wrap: pretty; }
   .pillar-services li:nth-last-child(2) { border-bottom: 0; }
 }
 
-/* sectors: the check. One bold tick, tone on tone, wiped in from the left. */
+/* sectors: a flat globe under the heading */
 .sectors { position: relative; isolation: isolate; background: var(--mist); }
-.fig-tick { right: -0.75rem; bottom: -1rem; width: 6.5rem; aspect-ratio: 120 / 104; }
-.fig-tick svg { overflow: hidden; }
-.tick-mark { fill: none; stroke: var(--mist-2); stroke-width: 22; }
-.tick-cover { fill: var(--mist); transform-box: fill-box; transform: translateX(102%); }
 @media (min-width: 64rem) {
   .sectors-head { position: static; }
-  .fig-tick { right: auto; left: calc(var(--margin) - 1rem); bottom: -2.5rem; width: clamp(14rem, 24vw, 21rem); }
 }
 
 /* add-ons: hairline instead of a grey band, so the ink sheet below keeps clean corners */
@@ -547,7 +542,6 @@ p { text-wrap: pretty; }
 @keyframes rank-down { from { transform: translateY(-70px); } }
 @keyframes phone-up { from { transform: translateY(54px); } }
 @keyframes slot-pop { from { transform: scale(0); } }
-@keyframes tick-wipe { from { transform: translateX(0); } }
 @keyframes quote-drift { from { transform: translateY(-12%); } to { transform: translateY(14%); } }
 @keyframes snap-in { from { transform: none; } }
 @supports (animation-timeline: view()) {
@@ -563,8 +557,6 @@ p { text-wrap: pretty; }
     .phone-g { animation-name: phone-up; }
     .slot { animation-name: slot-pop; animation-range: entry calc(30% + var(--i, 0) * 9%) entry calc(60% + var(--i, 0) * 9%); }
     .sl-2 { --i: 1; } .sl-3 { --i: 2; } .sl-4 { --i: 3; } .sl-5 { --i: 4; }
-    .fig-tick { view-timeline-name: --tick; }
-    .tick-cover { animation: tick-wipe linear both; animation-timeline: --tick; animation-range: entry 40% cover 60%; }
     .voices { view-timeline-name: --voices; }
     .fig-quote { animation: quote-drift linear both; animation-timeline: --voices; animation-range: cover 0% cover 100%; }
     .closing { view-timeline-name: --closing; }
@@ -680,3 +672,123 @@ p { text-wrap: pretty; }
     .hs-site { animation-name: hs-far; } .hs-phone { animation-name: hs-mid; } .hs-toast { animation-name: hs-near; }
   }
 }
+
+
+/* ---------- v7 (2026-12-22): images ----------
+   Official platform logos (owner, 2026-12-22), flat vector drawings, drawn add-on icons. */
+.platforms { padding-block: var(--section) var(--section-tight); }
+.platforms-title { font-size: clamp(2.75rem, 1rem + 6.4vw, 7rem); font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; max-width: 12ch; margin-bottom: var(--space-2xl); }
+.platforms-title .ul { color: var(--accent); background: linear-gradient(var(--accent), var(--accent)) 0 96% / 100% 0.055em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.platform-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+.pg { display: grid; grid-template-rows: auto 1fr; gap: var(--space-m); padding: var(--space-m); border-radius: var(--radius-l); }
+.pg h3 { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.pg ul { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-xs); }
+.pg--search { --cols: 2; background-color: var(--mist); }
+.pg--ai { --cols: 3; background-color: var(--ink); color: var(--on-dark); background-image: var(--grain); }
+.pg--social { --cols: 2; background-color: var(--mist); }
+.pg--msg { --cols: 2; background-color: var(--accent); color: var(--accent-ink); background-image: var(--grain); }
+.logo-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2xs); min-width: 0; height: 6.5rem; padding: 0.5rem; border-radius: var(--radius-m); background: #fff; color: var(--ink); box-shadow: var(--shadow-float); font-size: var(--step--1); font-weight: 600; text-align: center; }
+.logo-tile img { display: block; width: auto; max-width: 82%; height: 2.75rem; object-fit: contain; }
+.logo-tile--g { padding: 0; overflow: hidden; }
+.logo-tile img[src$="google.svg"] { max-width: none; height: 5.5rem; clip-path: inset(6px); }  /* hide the sign-in button's own frame; the G is untouched */
+.logo-tile--cap img { height: 2.5rem; }
+.logo-tile--bing img { height: 1.6rem; max-width: 88%; }
+.logo-tile--tiktok img { height: 2.25rem; max-width: 86%; }
+.logo-tile--yt img { height: 1.6rem; max-width: 86%; }
+.logo-tile--reddit img { height: 1.9rem; }
+.logo-tile--x img { height: 2.25rem; }
+.pg--search ul { grid-template-columns: 2fr 3fr; }  /* Bing is a wide wordmark */
+@media (min-width: 40rem) { .pg--social { --cols: 3; } }
+@media (min-width: 64rem) {
+  .platform-groups { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .pg { padding: var(--space-l); }
+  .pg--search { grid-column: span 5; }
+  .pg--search ul { grid-template-columns: 1fr 1fr; }
+  .pg--ai { grid-column: span 7; }
+  .pg--social { grid-column: span 9; --cols: 6; }
+  .pg--msg { grid-column: span 3; }
+  .logo-tile { height: 9rem; }
+  .logo-tile img { height: 3.75rem; }
+  .logo-tile img[src$="google.svg"] { height: 8rem; }
+  .logo-tile--cap img { height: 3.5rem; }
+  .logo-tile--bing img { height: 2.25rem; }
+  .logo-tile--tiktok img { height: 2.5rem; }
+  .logo-tile--yt img { height: 1.75rem; }
+  .logo-tile--reddit img { height: 2.25rem; }
+  .logo-tile--x img { height: 3rem; }
+}
+/* depth on scroll: the four panels arrive on different planes, their tiles follow, the link underline draws */
+@keyframes pg-rise { from { transform: translateY(var(--from, 3rem)); } }
+@keyframes tile-rise { from { transform: translateY(1.75rem) scale(0.9); opacity: 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .platform-groups { view-timeline-name: --platforms; }
+    .pg { animation: pg-rise linear both; animation-timeline: --platforms; animation-range: entry 0% cover 40%; }
+    .pg--ai { --from: 6rem; } .pg--social { --from: 4.5rem; } .pg--msg { --from: 8rem; }
+    .logo-tile { view-timeline-name: --tile-in; animation: tile-rise linear both; animation-timeline: --tile-in; animation-range: entry 0% entry 90%; }
+    .logo-tile:nth-child(2) { animation-range: entry 10% entry 100%; }
+    .logo-tile:nth-child(3) { animation-range: entry 20% cover 25%; }
+    .logo-tile:nth-child(4) { animation-range: entry 30% cover 28%; }
+    .logo-tile:nth-child(5) { animation-range: entry 40% cover 31%; }
+    .logo-tile:nth-child(6) { animation-range: entry 50% cover 34%; }
+    .platforms-title .ul { animation: ul-draw-wide linear both; animation-timeline: view(); animation-range: entry 60% cover 35%; }
+  }
+}
+@keyframes ul-draw-wide { from { background-size: 0% 0.055em; } }
+.ad-ic { width: 1.75rem; height: 1.75rem; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.flat-art { aspect-ratio: 3 / 2; border-radius: var(--radius-m); overflow: clip; background: var(--mist); }
+.flat-art svg { display: block; width: 100%; height: 100%; }
+.flat-art--paper { background: var(--surface); margin-top: var(--space-s); }
+.flat-art :is(.s-blue, .s-muted, .s-ink, .s-handle, .s-line, .s-arc, .s-grid, .s-route, .pie) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.flat-art .s-blue { stroke: var(--accent); stroke-width: 6; }
+.flat-art .s-muted { stroke: var(--line-strong); stroke-width: 6; }
+.flat-art .s-ink { stroke: var(--ink); stroke-width: 9; }
+.flat-art .s-handle { stroke: var(--ink); stroke-width: 14; }
+.flat-art .s-line { stroke: var(--mist-2); stroke-width: 10; }
+.flat-art .s-arc { stroke: var(--accent); stroke-width: 10; }
+.flat-art .s-grid { stroke: var(--mist-2); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.flat-art .s-route { stroke: var(--accent); stroke-width: 3; }
+.flat-art .pie { stroke: var(--accent); stroke-width: 36; stroke-linecap: butt; stroke-dasharray: 0.5 1; }
+.flat-art .pin { fill: var(--accent); stroke: var(--surface); stroke-width: 5; }
+.flat-art .lift { filter: drop-shadow(0 7px 9px oklch(0.19 0.03 264 / 0.13)); }
+.flat-art .pop, .flat-art .stub { transform-box: fill-box; transform-origin: 50% 50%; }
+.flat-art .stub { transform-origin: 0 0; }
+.flat-art .grow { transform-box: fill-box; transform-origin: 0 50%; }
+.flat-art .orbit, .flat-art .spin-a, .flat-art .spin-b { transform-origin: 240px 160px; }
+
+/* One scroll move per drawing: planes (call), a travelling lens (plan), an orbit (month), a turning
+   globe (markets). Base styles are the composed state; each move passes through it mid-screen. */
+@keyframes fa-back { from { transform: translateY(12px); } to { transform: translateY(-12px); } }
+@keyframes fa-mid { from { transform: translateY(30px); } to { transform: translateY(-30px); } }
+@keyframes fa-front { from { transform: translateY(54px); } to { transform: translateY(-40px); } }
+@keyframes fa-grow { from { transform: scaleX(0); } }
+@keyframes fa-pie { from { stroke-dasharray: 0 1; } }
+@keyframes fa-draw { from { stroke-dasharray: 0 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dasharray: 1 0; } }
+@keyframes fa-lens { from { transform: translateY(-128px); } }
+@keyframes fa-stub { from { transform: rotate(52deg); } }
+@keyframes fa-pop { from { transform: scale(0); } }
+@keyframes fa-orbit { from { transform: rotate(-190deg); } to { transform: rotate(190deg); } }
+@keyframes fa-spin-a { from { transform: scaleX(2.25); } 50% { transform: scaleX(1); } to { transform: scaleX(0.05); } }
+@keyframes fa-spin-b { from { transform: scaleX(1.27); } 50% { transform: scaleX(1); } to { transform: scaleX(0.45); } }
+@keyframes fa-turn { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .flat-art { view-timeline-name: --flat; }
+    .flat-art :is(.pl-back, .pl-mid, .pl-front, .orbit, .spin-a, .spin-b, .surface) { animation: linear both; animation-timeline: --flat; animation-range: cover 0% cover 100%; }
+    .flat-art .pl-back { animation-name: fa-back; } .flat-art .pl-mid { animation-name: fa-mid; } .flat-art .pl-front { animation-name: fa-front; }
+    .flat-art .orbit { animation-name: fa-orbit; } .flat-art .spin-a { animation-name: fa-spin-a; } .flat-art .spin-b { animation-name: fa-spin-b; }
+    .flat-art .surface { animation-name: fa-turn; }
+    .flat-art :is(.grow, .pie, .draw, .lens, .stub, .pop) { animation: linear both; animation-timeline: --flat; }
+    .flat-art .grow { animation-name: fa-grow; animation-range: entry calc(30% + var(--i, 0) * 12%) entry calc(75% + var(--i, 0) * 12%); }
+    .flat-art .pie { animation-name: fa-pie; animation-range: entry 40% cover 50%; }
+    .flat-art .draw { animation-name: fa-draw; animation-range: entry calc(30% + var(--i, 0) * 14%) entry calc(70% + var(--i, 0) * 14%); }
+    .flat-art .tick { animation-range: cover 30% cover 45%; }
+    .flat-art .lens { animation-name: fa-lens; animation-range: entry 45% cover 48%; }
+    .flat-art .stub { animation-name: fa-stub; animation-range: cover 40% cover 52%; }
+    .flat-art .pop { animation-name: fa-pop; animation-range: entry calc(35% + var(--i, 0) * 12%) entry calc(75% + var(--i, 0) * 12%); }
+  }
+}
+.system { overflow-x: clip; }  /* the service titles slide in from the right; stop phones scrolling sideways */
+.addon-list li { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-s); align-content: start; }
+.addon-list .ad-ic { grid-row: 1 / span 2; margin-top: 0.1rem; }
+.addon-list h3, .addon-list p { grid-column: 2; }
