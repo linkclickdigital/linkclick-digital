@@ -2,7 +2,7 @@
 
 > Source of truth for the relaunch's look and feel. Produced with the `premium-frontend` skill process
 > (subject → direction → default check → build → critique). Tokens live in `design/tokens.css`.
-> Last updated 2026-11-10 (art layer v5: one figure per section).
+> Last updated 2026-12-22 (v6: hero scene, cut the link, the line lands).
 
 ## 1. Subject
 - **What it is (plain words):** A London digital agency that builds one connected growth system for
@@ -150,13 +150,29 @@ rings, discs or blobs; art never sits under body text.
   hand of cards with the front one playing; 02 digital marketing on mist, a ranked list where the blue
   row climbs to first place; 03 web design on blue, one layout on a desktop and a phone that slides
   up; 04 AI automation on mist, a month of slots where the booked ones fill in blue.
-- **Many industries, any market, the check:** one bold tick, mist on mist, wiped in from the left, cropped by the sheet. (Was the sector list until 2026-11-10; the owner now works worldwide in many industries, from healthcare to banking.)
+- **Many industries, any market, the check:** one bold tick, mist on mist, wiped in from the left, cropped by the sheet. Replaced 2026-12-22 by the globe drawing described in section 8. (Was the sector list until 2026-11-10; the owner now works worldwide in many industries, from healthcare to banking.)
 - **Process:** the step numbers themselves, large and blue. No extra art.
 - **Testimonials:** one oversized opening quote mark in the quote serif, tone on ink, in the empty
   top-right of the sheet (top padding on phones). It drifts slightly slower than the page.
 - **Closing, the break:** the headline's underline snaps off after "breaks." as a short tilted piece.
 - **Removed in the "remove one accessory" pass:** a full-width "linkclick" wordmark under the footer
   (it repeated the logo just above it and is a common template move).
+
+### v6 additions (2026-12-22): a pass with the scroll-craft skill, same design
+The owner turned down a split-screen redesign and asked for the existing page, improved. Three additions:
+- **Hero, the answer:** the empty right half of the desktop hero holds a sample conversation (labelled
+  "Sample conversation") on three planes: a website frame (far), a phone where an enquiry sent at 23:14
+  is answered and booked (middle) and a "New booking" notice (near). As the hero leaves, the planes rise
+  at different rates (CSS scroll timeline). On phones it sits below the buttons, still. No people. It is
+  not the removed "path" illustration: one scene, the enquiry answered.
+- **Services, cut the link:** each service's top line is a link in one chain. A "Cut" button on the line
+  snaps it, dims every service after it and shows one sentence on what stops working; "Rejoin" undoes
+  it. The closing then reads the cut back. Art tiles alternate sides on desktop so the four rows do not
+  repeat.
+- **Closing, the line lands:** on desktop with motion allowed, the margin thread falls over as the closing
+  arrives and becomes the underline of "your path breaks.", then the end snaps off as before. Small page
+  script (`site/src/scripts/home.ts`), since it has to meet a moving target. Reduced motion and phones keep
+  the CSS underline draw.
 
 ### The link line (2026-11-09)
 - **What:** the hyperlink-blue line used as one system. On desktop, a thread in the left margin fills
@@ -222,6 +238,24 @@ what it contains, so writers keep writing plain Markdown:
   scroll-jacking or pinned sections on mobile.
 
 ## 8. Imagery direction
+- **Flat drawings, not generated photos (owner, 2026-12-22):** the generated still lifes looked artificial
+  and were removed. "Many industries" and each "How we work" step carry a hand-drawn inline SVG in the
+  service tiles' style, with depth and one scroll move each (scroll-craft devices, in CSS): the call sits on
+  three planes and fills half the clock; the plan's lens travels down the path to the break; the month's
+  arc orbits the four services; the globe turns under its routes. Composed state is the base style, so
+  reduced motion and browsers without scroll timelines see the finished drawing.
+- **Platform showcase (owner, 2026-12-22):** the owner calls this the site's main eye-catching section.
+  A display-size heading with the link underline on "your business", then four panels on different
+  surfaces (Search mist, AI answers ink, Social mist, Messages blue) holding large white logo tiles.
+  Panels and tiles arrive on different planes as you scroll. Names are captioned only under the AI marks.
+- **Platforms (owner, 2026-12-22):** official logos in white tiles, unaltered, with no trademark line (owner):
+  Google, Bing; ChatGPT, Claude, Gemini; Instagram, Facebook, TikTok, YouTube, Reddit, X; WhatsApp, Gmail.
+  Check each brand's current guidelines before changing or adding one. Sources: Meta's brand packs,
+  Google's sign-in assets (G) and YouTube icons, Anthropic's press kit
+  (Claude), the icon gemini.google.com itself serves (Gemini), and Wikimedia Commons copies for Bing,
+  TikTok, ChatGPT, Reddit and X. YouTube shows its full
+  logo (Wikimedia Commons copy), with no "Shorts" wording (owner).
+  "Google AI Overviews" was removed by the owner.
 - Real creators and real clients on phones, filmed in their own premises; natural window light;
   neutral-cool grade that sits on porcelain; tight framing on faces and hands.
 - Ratios: 9:16 (reels), 4:5 (case-study covers on mobile), 3:2 (team, premises).
